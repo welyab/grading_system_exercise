@@ -1,0 +1,57 @@
+package dev.welyab.gradingsystem.wrong.v4_weights;
+
+public class GradingCalculator {
+    public boolean isApproved(
+            double exam1[],
+            double exam1Weights[],
+            double exam2[],
+            double exam2Weights[],
+            double exam3[],
+            double exam3Weights[],
+            double replacement[],
+            double replacementWeights[]
+    ) {
+        validadeValues(exam1);
+        validadeValues(exam1Weights);
+        validadeValues(exam2);
+        validadeValues(exam2Weights);
+        validadeValues(exam3);
+        validadeValues(exam3Weights);
+        validadeValues(replacement);
+        validadeValues(replacementWeights);
+        double exam1Avg = calculateAverage(exam1, exam1Weights);
+        double exam2Avg = calculateAverage(exam2, exam2Weights);
+        double exam3Avg = calculateAverage(exam3, exam3Weights);
+        double replacementAvg = calculateAverage(replacement, replacementWeights);
+        if ((exam1Avg + exam2Avg + exam3Avg) / 3.0 < 7.0) {
+            double sum = exam1Avg + exam2Avg + exam3Avg
+                    - Math.min(exam1Avg, Math.min(exam2Avg, exam3Avg))
+                    + replacementAvg;
+            if (sum / 3.0 < 7.0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private double calculateAverage(
+            double values[],
+            double wights[]
+    ) {
+        double sum = 0.0;
+        double sum2 = 0.0;
+        for (int i = 0; i < values.length; i++) {
+            sum += values[i] * wights[i];
+            sum2 += wights[i];
+        }
+        return sum / sum2;
+    }
+
+    private void validadeValues(double values[]) {
+        for (double x : values) {
+            if (x < 0.0 || x > 10.0) {
+                throw new IllegalArgumentException("Wrong exam values");
+            }
+        }
+    }
+}

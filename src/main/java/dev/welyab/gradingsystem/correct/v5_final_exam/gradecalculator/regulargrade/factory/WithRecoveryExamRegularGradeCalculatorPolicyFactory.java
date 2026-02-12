@@ -1,0 +1,12 @@
+package dev.welyab.gradingsystem.correct.v5_final_exam.gradecalculator.regulargrade.factory;
+
+import dev.welyab.gradingsystem.correct.v5_final_exam.gradecalculator.regulargrade.WithRecoveryExamRegularGradeCalculator;
+
+public class WithRecoveryExamRegularGradeCalculatorPolicyFactory implements RegularGradeCalculatorPolicyFactory {
+    private static final WithRecoveryExamRegularGradeCalculator NON_FINAL_EXAM_APPROVAL_POLICY = new WithRecoveryExamRegularGradeCalculator();
+
+    @Override
+    public WithRecoveryExamRegularGradeCalculator get() {
+        return NON_FINAL_EXAM_APPROVAL_POLICY;
+    }
+}
